@@ -11,27 +11,35 @@ function getComputerChoice() {
     }
 }
 
-console.log(getComputerChoice())
+//console.log(getComputerChoice())
 
-function getHumanChoice() {
-    let answer = prompt('enter rock, paper,or scissors')
-    return answer.toLowerCase()
-}
+//function getHumanChoice() {
+    //let answer = prompt('enter rock, paper,or scissors')
+    //return answer.toLowerCase()
+//}
 
 // 
 
-console.log(getHumanChoice())
+//console.log(getHumanChoice())
 
 // declare the players and computers scores 
     // create a variable for each player with a value of 0
 let humanScore = 0;
 let computerScore = 0;
-
+let winner;
 // write logic to play a single round
     // function that takes the two prior functions as arguments
     // play out the possibilities and pick a winner to increment
     
 function playRound(humanpick, computerchoice) { 
+    
+    if (humanScore > computerScore) {
+        winner = 'human';
+    }
+    else if (computerScore> humanScore) {
+        winner = 'AI';
+    }
+
     if (humanpick ==='rock' && computerchoice === 'scissors'){
         humanScore++;
         return 'You win!, rock beats paper'
@@ -62,10 +70,43 @@ function playRound(humanpick, computerchoice) {
 
 }
 // create variable humanSelection to hold the function getHumanChoice to contain rock,paper, or scissors
-const humanSelection = getHumanChoice()
-const computerSelection = getComputerChoice()
+// create a variable that selects all buttons and can iterate
+//do an eventlistener that gets the players choce from the click
+// check if anyone has 5 or more, return
+//play the round
+//the div will display the result of the round
+ // the paragraph will display the scoreboard, 
+ //if when one person reaches ===5, it will annnounce winner in scoreboard
+ 
+const buttons = document.querySelectorAll('button');
+const results = document.querySelector('.results');
+const outcome = document.createElement('p');
+const scoreboard = document.createElement('p');
+results.appendChild(scoreboard);
+results.appendChild(outcome)
 
-console.log(playRound(humanSelection,computerSelection))
+buttons.forEach((button) => {
+    button.addEventListener('click', function (event){
+        if (humanScore >= 5 || computerScore >= 5) {
+            return;
+        }
+        const playerchoice = event.target.textContent;
+        outcome.textContent = `${playRound(playerchoice,getComputerChoice())}`;
+        scoreboard.textContent = `human: ${humanScore} : ${computerScore}`;
+
+        if (humanScore ===5 || computerScore ===5){
+            scoreboard.textContent = `The winner is ${winner}`;
+        }
+        
+        
+    })
+})
+
+
+
+
+
+//console.log(playRound(humanSelection,getComputerChoice()))
 
 
 function playGame(keepgoing) {
@@ -82,6 +123,6 @@ function playGame(keepgoing) {
     return `final score: Human: ${humanScore} Computer: ${computerScore}`
 }
 
-console.log(playGame(5))
+//console.log(playGame(5))
 
 
